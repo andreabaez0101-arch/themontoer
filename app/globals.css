@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0c0e14;
+  --foreground: #e4e6ed;
+  --card: rgba(20, 22, 32, 0.88);
+  --card-foreground: #e4e6ed;
+  --popover: rgba(20, 22, 32, 0.96);
+  --popover-foreground: #e4e6ed;
+  --primary: #7c8fff;
+  --primary-foreground: #0c0e14;
+  --secondary: rgba(255, 255, 255, 0.055);
+  --secondary-foreground: #a0a4b8;
+  --muted: rgba(255, 255, 255, 0.035);
+  --muted-foreground: #6b7084;
+  --accent: #ff6b6b;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.055);
+  --ring: #7c8fff;
+  --radius: 0.75rem;
+  --chart-1: #7c8fff;
+  --chart-2: #ff6b6b;
+  --chart-3: #ffd93d;
+  --chart-4: #6bcb77;
+  --chart-5: #4d96ff;
+  --glass: rgba(18, 20, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-strong: rgba(14, 16, 24, 0.9);
+  --taskbar-bg: rgba(10, 12, 18, 0.85);
+  --window-header: rgba(16, 18, 26, 0.97);
+  --text-bright: #ffffff;
+  --text-secondary: #9498ae;
+  --text-dim: #555872;
+  --success: #6bcb77;
+  --warning: #ffd93d;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-glass-strong: var(--glass-strong);
+  --color-taskbar-bg: var(--taskbar-bg);
+  --color-window-header: var(--window-header);
+  --color-text-bright: var(--text-bright);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-dim: var(--text-dim);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+/* ============ GLASS ============ */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(44px) saturate(1.7);
+  -webkit-backdrop-filter: blur(44px) saturate(1.7);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ============ OS WINDOW ============ */
+.os-window {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: box-shadow 0.25s ease;
+}
+.os-window.focused {
+  box-shadow: 0 16px 56px rgba(0,0,0,0.65), 0 4px 20px rgba(0,0,0,0.45), 0 0 0 1px rgba(124,143,255,0.12), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.window-titlebar {
+  background: var(--window-header);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  cursor: default;
+}
+.window-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.window-dot:hover { filter: brightness(1.35); }
+.window-dot.red { background: #ff5f57; }
+.window-dot.yellow { background: #febc2e; }
+.window-dot.green { background: #28c840; }
+
+/* ============ TASKBAR ============ */
+.taskbar {
+  background: var(--taskbar-bg);
+  backdrop-filter: blur(44px) saturate(1.8);
+  -webkit-backdrop-filter: blur(44px) saturate(1.8);
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.taskbar-item {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  color: var(--text-secondary);
+}
+.taskbar-item:hover {
+  background: rgba(255,255,255,0.09);
+  color: var(--text-bright);
+}
+.taskbar-item.active {
+  background: rgba(124,143,255,0.12);
+  color: var(--primary);
+}
+.taskbar-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+/* ============ DESKTOP ICON ============ */
+.desktop-icon {
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.desktop-icon:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* ============ KEYFRAMES ============ */
+@keyframes window-open {
+  0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes window-close {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92) translateY(8px); }
+}
+@keyframes window-minimize {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.5) translateY(80px); }
+}
+@keyframes boot-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes progress-bar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+@keyframes typing-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(124,143,255,0.3); }
+  70% { box-shadow: 0 0 0 8px rgba(124,143,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(124,143,255,0); }
+}
+@keyframes stamp-in {
+  0% { transform: scale(3.5) rotate(-14deg); opacity: 0; }
+  55% { transform: scale(0.96) rotate(-14deg); opacity: 1; }
+  70% { transform: scale(1.03) rotate(-14deg); }
+  100% { transform: scale(1) rotate(-14deg); opacity: 1; }
+}
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+@keyframes taskbar-bounce {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-5px); }
+}
+@keyframes scan-line {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+.animate-window-open { animation: window-open 0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-window-close { animation: window-close 0.2s ease-in forwards; }
+.animate-window-minimize { animation: window-minimize 0.25s ease-in forwards; }
+.animate-fade-up { animation: fade-up 0.45s ease-out forwards; opacity: 0; }
+.animate-stamp { animation: stamp-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.animate-taskbar-bounce { animation: taskbar-bounce 0.35s ease; }
+.animate-blink { animation: typing-blink 1s step-end infinite; }
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* ============ BADGE ============ */
+.badge-status {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ============ RECORD ============ */
+.record-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.record-value {
+  font-size: 14px;
+  color: var(--foreground);
+  font-weight: 500;
+}
